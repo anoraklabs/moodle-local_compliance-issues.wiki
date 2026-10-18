@@ -138,6 +138,48 @@ Assessors find the plugin on their own profile page, under the **Compliance** se
 
 Users see their own certifications read-only under **My assessments** on their profile.
 
+## Tips
+
+### Give template management to someone who isn't a manager
+
+Managers can build templates by default. To let someone else do it, such as a health and safety lead, without giving
+them the whole Manager role:
+
+1. Go to *Site administration > Users > Permissions > Define roles* and click **Add a new role**.
+2. Leave the archetype as *No role*, give the role a name such as *Compliance template manager*, and tick *System* under
+   *Context types where this role may be assigned*.
+3. Allow `local/compliance:managetemplates` and `moodle/site:configview`. The second capability makes *Site
+   administration* appear in their navigation, so they can reach **Manage compliance templates**. They only see the
+   pages their capabilities allow.
+4. Assign the role at system level under *Site administration > Users > Permissions > Assign system roles*.
+
+The *Site administration* link appears after the user's next login. Template text can contain HTML, so give this role
+to trusted staff only.
+
+### Track equipment as well as people
+
+Compliance isn't only about people. Fire extinguishers, ladders, harnesses, vehicles and portable appliances all need
+regular, recorded inspections. For example, a site could build a *Ladder inspection* template that is valid for six
+months, with checks on the stiles, rungs, feet and labels and a photo as evidence. Each ladder is then signed off and
+flagged for re-inspection before its certificate runs out.
+
+To do this, create each item of equipment as a Moodle user:
+
+- **Use the *No login* authentication method.** The account can't be used to log in, and Moodle never sends email to it.
+  Don't suspend the account instead: suspended users don't appear in **Find a user**.
+- **Give it a recognisable name and username**, such as *Ladder L-014* and `equip-ladder-l014`. Moodle requires an
+  email address, so use a placeholder address that nobody reads.
+- **Send the expiry notice to the assessor as well.** By default it goes only to the user, which here is an account
+  nobody reads. Set *Send the expiry notice to* to *User and assessor* so a person hears when an inspection has lapsed.
+  The expiry reminder always goes to the assessor. This setting applies to all certifications, not just equipment, so
+  assessors will also hear when the people they assess lapse.
+- **Keep equipment accounts out of everything else.** They count as users, so check that cohort sync, site-wide
+  enrolment rules and anything else that acts on "all users" leave them alone. If your hosting plan charges per user,
+  check whether accounts that can't log in still count towards that total. Putting a value such as *Equipment* in a
+  profile field like *Department* makes these accounts easy to filter.
+- **Profile-based access works for equipment too.** Put the responsible person's username in the equipment's assessor
+  profile field, and the item appears in their **People I assess** list.
+
 ## Capabilities
 
 All capabilities are at system level.
